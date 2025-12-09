@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>tedardergi23</title>
+<meta name="apple-mobile-web-app-title" content="tedardergi23">
+<meta name="generator" content="In5 v3.8.11">
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+
+<!-- RESPONSIVE VIEWPORT -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script type="text/javascript">window.jQuery || document.write('<script src="assets/js/jquery.min.js"><\/script>')</script>
+<script type="text/javascript" src="assets/js/vmouse.min.js"></script>
+<script type="text/javascript" src="assets/js/jquery.anythingslider.min.js"></script>
+<script type="text/javascript" src="assets/js/jquery.touchSwipe.min.js"></script>
+<script type="text/javascript" src="assets/js/in5.config.js"></script>
+<link rel="stylesheet" href="assets/css/in5.slider.css" media="all">
+<link rel="stylesheet" href="assets/css/pages.css" media="all">
+<style media="all and (-ms-high-contrast:none)">*::-ms-backdrop,.svg-img{width:100%;}</style>
+
+<!-- RESPONSIVE & EKRANA SIĞDIRMA CSS -->
+<style>
+/* TAM EKRAN VE RESPONSIVE AYARLARI */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* LOADING GÖSTERGESİ - ORTALA */
+#loadIndicator {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10000;
+    background: rgba(0,0,0,0.8);
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* ANA CONTAINER - EKRANI TAM KAPLASIN */
+#container-wrap {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #000;
+    overflow: hidden;
+}
+
+/* DERGİ CONTAINER - ORANTILI ÖLÇEKLENDİRME */
+#container {
+    position: relative;
+    width: 1024px;  /* ORİJİNAL BOYUT */
+    height: 768px;  /* ORİJİNAL BOYUT */
+    transform-origin: center center;
+    transition: transform 0.3s ease;
+    background-color: #fff;
+    box-shadow: 0 0 30px rgba(0,0,0,0.7);
+    overflow: hidden !important;
+}
+
+/* SAYFALAR */
+.pages, .page {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.page-scale-wrap {
+    width: 1024px !important;
+    height: 768px !important;
+    transform-origin: 0 0 !important;
+}
+
+/* IN5 FOOTER - GİZLE */
+#in5footer {
+    display: none !important;
+}
+
+/* NAVİGASYON BUTONLARI */
+#page-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    gap: 20px;
+}
+
+#page-nav button {
+    background: rgba(0,0,0,0.7);
+    border: 2px solid white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    cursor: pointer;
+    color: white;
+    font-size: 20px;
+    transition: all 0.3s;
+}
+
+#page-nav button:hover {
+    background: rgba(0,0,0,0.9);
+    transform: scale(1.1);
+}
+
+/* ZOOM KONTROLLERİ (İSTEĞE BAĞLI) */
+.zoom-controls {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: rgba(0,0,0,0.7);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.zoom-btn {
+    background: white;
+    border: none;
+    border-radius: 5px;
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zoom-btn:hover {
+    background: #f0f0f0;
+}
+
+.zoom-display {
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    padding: 10px;
+    min-width: 80px;
+    text-align: center;
+}
+
+/* MOBİL UYUMLULUK */
+@media (max-width: 1024px) {
+    #container {
+        width: 95vw;
+        height: calc(95vw * 0.75); /* 768/1024 = 0.75 oran */
+    }
+    
+    .page-scale-wrap {
+        width: 100% !important;
+        height: 100% !important;
+        transform: scale(1) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    #container {
+        width: 100vw;
+        height: calc(100vw * 0.75);
+    }
+    
+    #page-nav button {
+        width: 50px;
+        height: 50px;
+        font-size: 16px;
+    }
+    
+    .zoom-controls {
+        top: 10px;
+        right: 10px;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    #container {
+        width: 100vw;
+        height: calc(100vw * 0.75);
+    }
+    
+    #page-nav {
+        bottom: 10px;
+    }
+    
+    #page-nav button {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+}
+
+/* YATAY EKRAN (LANDSCAPE) İÇİN */
+@media (orientation: landscape) and (max-height: 768px) {
+    #container {
+        width: calc(100vh * 1.333); /* 1024/768 = 1.333 oran */
+        height: 100vh;
+    }
+}
+
+/* DİKEY EKRAN (PORTRAIT) İÇİN */
+@media (orientation: portrait) {
+    #container {
+        width: 90vw;
+        height: calc(90vw * 0.75);
+    }
+}
+
+/* TOUCH DEVICE İÇİN */
+.touch-device #page-nav button {
+    width: 70px;
+    height: 70px;
+    font-size: 24px;
+}
+
+/* DARK MODE DESTEĞİ */
+@media (prefers-color-scheme: dark) {
+    #container {
+        box-shadow: 0 0 30px rgba(255,255,255,0.1);
+    }
+}
+</style>
+</head>
+<body>
+<!--[if lt IE 10]>
+<p class="chromeframe">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> or <a href="http://www.google.com/chromeframe/?redirect=true">activate Google Chrome Frame</a> to improve your experience.</p>
+<![endif]-->
+
+<div id="loadIndicator"><img src="assets/images/loading.gif" alt="loading..."/><span>&nbsp;</span></div>
+
+<div id="container-wrap">
+    <div id="container">
+        <ul class="pages" id="slider">
+          <li class="page" data-name="1">
+            <div class="page-scale-wrap mq-none mq-default" role="region" data-layout-name="undefined" data-ani-load="go({target:this},[{n:1,id:355,act:'play'},{n:1,id:392,act:'play'}], 'pageload');" style="width:1024px;height:768px;">
+              <img src="assets/images/blank.gif" alt="Rectangle" id="item446" class="pageItem " data-src="assets/images/item_446.jpg"/>
+              <img src="assets/images/blank.gif" alt="TEDAR" class="pageItem hd" style="left:60px !important;top:50px !important;" id="item266" data-src="assets/images/item_266.png"/>
+              <img src="assets/images/blank.gif" alt="Dergisi" class="pageItem hd" style="left:343px !important;top:160px !important;" id="item280" data-src="assets/images/item_280.png"/>
+              <img src="assets/images/blank.gif" alt="Tedarik Zinciri Y netimi Derne i" class="pageItem hd" style="left:60px !important;top:54px !important;" id="item304" data-src="assets/images/item_304.png"/>
+              <img src="assets/images/blank.gif" alt="Ocak 2026 • Say : 23" class="pageItem hd" style="left:91px !important;top:176px !important;" id="item330" data-src="assets/images/item_330.png"/>
+              <img src="assets/images/blank.gif" data-ani="üstteniçeriuç-355 1s linear 1" data-id="355" id="item355" data-hidestart="1" class="pageItem hidden" alt="S rd r lebililir Tedarik Zinciri M kemmellik d l  2026" style="width:608px !important;left:60px !important;top:472px !important;" data-src="assets/images/item_355.png"/>
+              <img src="assets/images/blank.gif" data-ani="alttaniçeriuç-392 1s linear 1" data-id="392" id="item392" data-hidestart="1" class="pageItem hidden" alt="Yapay Zeka le Rekabet Avantaj : Tedarik Zincirinde Yeni Paradigmalar" style="width:608px !important;left:356px !important;top:555px !important;" data-src="assets/images/item_392.png"/>
+            </div>
+          </li>
+        </ul>
+        <div id="prefooter" style="float:left;height:1px;">&nbsp;</div>
+    </div>
+</div>
+
+<nav id="page-nav">
+<button id="nextBtn" name="nextBtn" aria-label="next page button">→</button>
+<button id="backBtn" name="backBtn" aria-label="previous page button">←</button>
+</nav>
+
+<!-- ZOOM KONTROLLERİ (İSTEĞE BAĞLI) -->
+<div class="zoom-controls">
+    <button class="zoom-btn" id="zoom-out">-</button>
+    <div class="zoom-display" id="zoom-level">%100</div>
+    <button class="zoom-btn" id="zoom-in">+</button>
+    <button class="zoom-btn" id="zoom-reset">⟲</button>
+</div>
+
+<!-- JAVASCRIPT İLE EKRANA SIĞDIRMA VE RESPONSIVE AYARLAR -->
+<script>
+// Sayfa yüklendiğinde
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Dergi yükleniyor...');
+    
+    // Yükleme göstergesini gizle
+    setTimeout(function() {
+        document.getElementById('loadIndicator').style.display = 'none';
+    }, 1500);
+    
+    // Ekran boyutuna göre dergiyi ayarla
+    function fitToScreen() {
+        const container = document.getElementById('container');
+        const containerWrap = document.getElementById('container-wrap');
+        const windowWidth = window.innerWidth;
+        const windowHeight = window.innerHeight;
+        
+        // Orijinal dergi oranı: 1024/768 = 1.333
+        const originalRatio = 1024 / 768; // 1.333
+        
+        // Ekran oranı
+        const screenRatio = windowWidth / windowHeight;
+        
+        let scale;
+        
+        if (screenRatio > originalRatio) {
+            // Ekran daha geniş, yüksekliğe göre ölçekle
+            scale = windowHeight / 768;
+        } else {
+            // Ekran daha dar, genişliğe göre ölçekle
+            scale = windowWidth / 1024;
+        }
+        
+        // Minimum ve maksimum ölçek sınırları
+        scale = Math.max(0.3, Math.min(scale, 2));
+        
+        // Container'ı ölçekle
+        container.style.transform = `scale(${scale})`;
+        
+        // Sayfa ölçeklerini de güncelle
+        updatePageScales(scale);
+        
+        // Zoom seviyesini güncelle
+        document.getElementById('zoom-level').textContent = 
+            '%' + Math.round(scale * 100);
+        
+        console.log('Ölçek:', scale, 'Ekran:', windowWidth, 'x', windowHeight);
+    }
+    
+    // Sayfa ölçeklerini güncelle
+    function updatePageScales(scale) {
+        const pageWraps = document.querySelectorAll('.page-scale-wrap');
+        pageWraps.forEach(wrap => {
+            wrap.style.transform = `scale(${scale})`;
+            wrap.style.transformOrigin = '0 0';
+        });
+    }
+    
+    // Zoom kontrolleri
+    let currentScale = 1;
+    
+    document.getElementById('zoom-in').addEventListener('click', function() {
+        currentScale = Math.min(currentScale + 0.1, 3);
+        applyZoom();
+    });
+    
+    document.getElementById('zoom-out').addEventListener('click', function() {
+        currentScale = Math.max(currentScale - 0.1, 0.3);
+        applyZoom();
+    });
+    
+    document.getElementById('zoom-reset').addEventListener('click', function() {
+        currentScale = 1;
+        applyZoom();
+    });
+    
+    function applyZoom() {
+        const container = document.getElementById('container');
+        container.style.transform = `scale(${currentScale})`;
+        updatePageScales(currentScale);
+        document.getElementById('zoom-level').textContent = 
+            '%' + Math.round(currentScale * 100);
+    }
+    
+    // İlk yüklemede ve ekran boyutu değişince
+    fitToScreen();
+    window.addEventListener('resize', fitToScreen);
+    
+    // In5'in kendi ölçeklendirmesini engelle
+    setTimeout(function() {
+        const style = document.createElement('style');
+        style.textContent = `
+            .mq-default .page-scale-wrap {
+                transform-origin: 0 0 !important;
+            }
+            
+            #container {
+                overflow: hidden !important;
+            }
+        `;
+        document.head.appendChild(style);
+    }, 100);
+    
+    // Touch device kontrolü
+    if ('ontouchstart' in window || navigator.maxTouchPoints) {
+        document.body.classList.add('touch-device');
+    }
+    
+    // Klavye kısayolları
+    document.addEventListener('keydown', function(e) {
+        switch(e.key) {
+            case '+':
+            case '=':
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    document.getElementById('zoom-in').click();
+                }
+                break;
+            case '-':
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    document.getElementById('zoom-out').click();
+                }
+                break;
+            case '0':
+                if (e.ctrlKey) {
+                    e.preventDefault();
+                    document.getElementById('zoom-reset').click();
+                }
+                break;
+        }
+    });
+    
+    // Sayfa geçişleri için
+    if (typeof $ !== 'undefined') {
+        $(document).ready(function() {
+            // In5 slider'ını başlat
+            console.log('In5 slider başlatılıyor...');
+            
+            // Navigation butonlarına tıklama
+            $('#nextBtn').click(function() {
+                $('#slider').anythingSlider('next');
+            });
+            
+            $('#backBtn').click(function() {
+                $('#slider').anythingSlider('previous');
+            });
+            
+            // Klavye ile sayfa geçişi
+            $(document).keydown(function(e) {
+                if (e.keyCode === 39) { // Sağ ok
+                    $('#slider').anythingSlider('next');
+                } else if (e.keyCode === 37) { // Sol ok
+                    $('#slider').anythingSlider('previous');
+                }
+            });
+            
+            // Touch swipe desteği
+            $('#container').swipe({
+                swipeLeft: function() {
+                    $('#slider').anythingSlider('next');
+                },
+                swipeRight: function() {
+                    $('#slider').anythingSlider('previous');
+                },
+                threshold: 50
+            });
+        });
+    }
+    
+    // PWA özellikleri
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js')
+            .then(reg => console.log('Service Worker kaydedildi', reg))
+            .catch(err => console.log('Service Worker kaydı başarısız', err));
+    }
+});
+
+// Hata yakalama
+window.addEventListener('error', function(e) {
+    console.error('Hata:', e.message, 'Dosya:', e.filename, 'Satır:', e.lineno);
+    
+    // Hata durumunda loading göstergesini gizle
+    document.getElementById('loadIndicator').innerHTML = 
+        '<div style="color:white; padding:20px;">' +
+        '<p>Dergi yüklenirken bir hata oluştu.</p>' +
+        '<button onclick="location.reload()" style="padding:10px 20px; background:red; color:white; border:none; border-radius:5px; cursor:pointer;">Tekrar Dene</button>' +
+        '</div>';
+});
+</script>
+
+</body>
+</html>
